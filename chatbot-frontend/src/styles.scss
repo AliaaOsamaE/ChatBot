@@ -1,0 +1,95 @@
+/* ============================================================
+   styles.scss — Global styles & CSS design tokens
+   ============================================================ */
+
+/* ── Google Fonts ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500&display=swap');
+
+/* ── CSS Variables (Dark theme default) ───────────────────── */
+:root,
+[data-theme="dark"] {
+  --font-display: 'Sora', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  /* Surfaces */
+  --surface-1: #0f1117;
+  --surface-2: #181c27;
+  --surface-3: #1f2436;
+
+  /* Text */
+  --text-primary: #e8eaf0;
+  --text-muted:   #6b7280;
+
+  /* Borders */
+  --border: rgba(255,255,255,0.08);
+
+  /* Accent (indigo) */
+  --accent:       #6366f1;
+  --accent-hover: #5254d8;
+
+  /* Danger */
+  --danger-subtle: rgba(239,68,68,0.08);
+}
+
+[data-theme="light"] {
+  --surface-1: #f8fafc;
+  --surface-2: #ffffff;
+  --surface-3: #f1f5f9;
+
+  --text-primary: #0f172a;
+  --text-muted:   #64748b;
+
+  --border: rgba(0,0,0,0.1);
+
+  --accent:       #6366f1;
+  --accent-hover: #4f46e5;
+
+  --danger-subtle: rgba(239,68,68,0.06);
+}
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--surface-1);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Ensure the app fills the full viewport */
+app-root {
+  display: block;
+  height: 100%;
+}
+
+/* ── Scrollbar (global) ───────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+/* ── Selection ────────────────────────────────────────────── */
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+/* ── Focus visible ────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
